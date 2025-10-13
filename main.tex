@@ -1,9 +1,9 @@
 %% ===================================================================================
 %% MODERN CURRICULUM VITAE TEMPLATE
-%% Version: 3.3 (Final Polished)
+%% Version: 3.9 (Smart Color)
 %%
-%% This version provides precise control over spacing, adding padding only
-%% before the experience descriptions.
+%% This version automatically adjusts the left column's text color for optimal
+%% contrast based on the selected theme.
 %% ===================================================================================
 
 \documentclass[11pt, a4paper]{article}
@@ -14,19 +14,45 @@
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[brazil]{babel}
+\usepackage[english]{babel}
 \usepackage[left=0mm, right=0mm, top=0mm, bottom=0mm]{geometry}
 \usepackage{FiraSans}
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage[stretch=25, shrink=25]{microtype}
 \usepackage{graphicx}
 \usepackage{xcolor}
-\definecolor{cvblue}{HTML}{304263}
 \usepackage{marvosym}
-\usepackage[colorlinks=true, urlcolor=white, linkcolor=white]{hyperref}
+\usepackage{hyperref}
 \usepackage{enumitem}
 \setlist{parsep=0pt, topsep=0pt, partopsep=1pt, itemsep=1pt, leftmargin=6mm}
 \usepackage{fontawesome}
+\usepackage{xstring} % Required for smart color logic
+
+% --- COLOR DEFINITIONS ---
+\definecolor{cvblue}{HTML}{3d3f6d}
+\definecolor{cvorange}{HTML}{f0854c}
+\definecolor{cvlightgrey}{HTML}{c1caf4}
+
+% --- SMART THEME SELECTOR ---
+% This command sets the theme and automatically chooses the best text color.
+\newcommand{\settheme}[1]{
+    \colorlet{themecolor}{#1}
+    \IfStrEq{#1}{cvblue}{
+        % If the theme is blue, use white text and links
+        \colorlet{leftcolumntextcolor}{white}
+        \hypersetup{colorlinks=true, urlcolor=white, linkcolor=white}
+    }{
+        % For all other themes, use black text and links
+        \colorlet{leftcolumntextcolor}{black}
+        \hypersetup{colorlinks=true, urlcolor=black, linkcolor=black}
+    }
+}
+
+% [TODO] CHOOSE YOUR THEME HERE by calling \settheme
+\settheme{cvblue}
+% \settheme{cvorange}
+% \settheme{cvlightgrey}
+
 
 %% ===================================================================================
 %% 2. CUSTOM COMMANDS FOR CV STRUCTURE
@@ -34,15 +60,12 @@
 
 \newcommand{\is}{\par\vskip.5ex plus .4ex}
 \newcommand{\headleft}[1]{\vspace*{3ex}\textsc{\textbf{#1}}\par\vspace*{-1.5ex}\hrulefill\par\vspace*{0.7ex}}
-\newcommand{\headright}[1]{\vspace*{2.5ex}\textsc{\Large\color{cvblue}#1}\par\vspace*{-2ex}{\color{cvblue}\hrulefill}\par}
+\newcommand{\headright}[1]{\vspace*{2.5ex}\textsc{\Large\color{black}#1}\par\vspace*{-2ex}{\color{themecolor}\hrulefill}\par}
 
-% [FIX] The \smaller command now adds the desired padding before the description text.
-% \newcommand{\smaller}[1]{{\par\vspace{0.6ex}\noindent\small$\diamond$\ #1}}
 \newcommand{\smaller}[1]{{\par\vspace{0ex}\noindent\small\textbullet\ #1}}
 \newlength{\datecolwidth}
-\settowidth{\datecolwidth}{\textbf{dez. 2024 -- mar. 2025}\hspace{1em}}
+\settowidth{\datecolwidth}{\textbf{September 2024 -- Present}\hspace{1em}}
 
-% [FIX] Reverted \cvline to have no padding, affecting only the title line.
 \newcommand{\cvline}[3]{%
     \noindent%
     \begin{minipage}[t]{\dimexpr\linewidth-\datecolwidth\relax}%
@@ -59,41 +82,37 @@
 %% 3. USER-DEFINED CONTENT
 %% ===================================================================================
 
-\newcommand{\myName}{Caio A. \textbf{\textsc{Reis}}}
-\newcommand{\myPhoto}{caio.png}
-\newcommand{\myEmail}{caioaugusto.contato@gmail.com}
-\newcommand{\myPhone}{+31 9 9628 1340}
-\newcommand{\myWebsite}{fromca.io}
-\newcommand{\myLocationOne}{Belo Horizonte - MG}
-\newcommand{\myLocationTwo}{São João Del Rei - MG}
+\newcommand{\myName}{[Your Name]}
+% \newcommand{\myPhoto}{path/to/your/photo.png}
+\newcommand{\myEmail}{your.email@example.com}
+\newcommand{\myPhone}{+[Country Code] [Your Number]}
+\newcommand{\myWebsite}{yourwebsite.com}
+\newcommand{\myGithub}{your-username}
+\newcommand{\myLocationOne}{[City, State]}
 
 \newcommand{\myProfile}{%
-    Graduando em \textbf{Ciência da Computação} com experiência \textbf{full-stack}, focada em \textbf{back-end}. Domínio em \textbf{estruturas de dados, algoritmos e práticas de engenharia de software}, aplicando estes fundamentos na construção de soluções eficientes. Ativo em projetos de impacto social e docência, aplicando tecnologia de forma \textbf{acessível, escalável e otimizada para o usuário}.
+    A brief and compelling professional summary. Highlight your main area of expertise, key skills, and career objective.
 }
 
 \newcommand{\mySkills}{%
     \begin{itemize}[label={\small\faAngleRight}]
         \item C, Go, Python, JavaScript, TypeScript, Java
         \item SQL, PostgreSQL, REST APIs
-        \item Estruturas de Dados, Algoritmos, Análise de Complexidade
-        \item Design Patterns, Arquitetura MVC, Metodologias Ágeis
-        \item Git/GitHub, Docker, Google Cloud
-        \item Sistemas Operacionais, Computação Paralela
-        \item React, Next.js, HTML, CSS, Node.js (Express)
+        \item Data Structures, Algorithms, Complexity Analysis
+        \item Git/GitHub, Docker, Cloud Platforms (e.g., AWS, Google Cloud)
     \end{itemize}
 }
 
 \newcommand{\myLanguages}{%
-    Inglês: Fluente \\
-    Português: Nativo
+    Language One: Native \\
+    Language Two: Fluent
 }
 
 %% ===================================================================================
-%% 4. DOCUMENT BODY
+%% 4. DOCUMENT BODY (Layout)
 %% ===================================================================================
 \begin{document}
 
-% --- Page Style Setup ---
 \setlength{\topskip}{0pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
@@ -101,66 +120,59 @@
 \pagestyle{empty}
 \raggedbottom
 
-% --- Two-column layout ---
+% --- LEFT COLUMN ---
 \begin{minipage}[t]{0.33\textwidth}
-    \colorbox{cvblue!90}{\color{white}
-    \kern0.09\textwidth\relax
+    \colorbox{themecolor!90}{%
+    \kern0.09\textwidth\relax%
     \begin{minipage}[t][\dimexpr\textheight-1pt\relax][t]{0.82\textwidth}
+        \color{leftcolumntextcolor} % Smart color is applied here
         \raggedright
         \vspace*{2.5ex}
 
         \Large \myName \normalsize
-        \null\hfill\includegraphics[width=0.65\textwidth]{\myPhoto}\hfill\null
-        \vspace*{0.5ex}
+        % \null\hfill\includegraphics[width=0.65\textwidth]{\myPhoto}\hfill\null
 
-        \headleft{Contato}
+        \headleft{Contact}
         \small
         \Mundus\ \href{https://\myWebsite}{\myWebsite} \\
+        \faGithub\ \href{https://github.com/\myGithub}{\myGithub} \\
         \MVAt\ \href{mailto:\myEmail}{\myEmail} \\
         \Mobilefone\ \myPhone \\
         \Letter\ \myLocationOne \\
-        \Letter\ \myLocationTwo
         \normalsize
 
-        \headleft{Perfil}
+        \headleft{Profile}
         \myProfile
 
-        \headleft{Competências}
+        \headleft{Skills}
         \mySkills
 
-        \headleft{Idiomas}
+        \headleft{Languages}
         \myLanguages
 
-    \end{minipage}
+    \end{minipage}%
     \kern0.09\textwidth\relax
     }
 \end{minipage}%
 \hskip2.5em%
+% --- RIGHT COLUMN ---
 \begin{minipage}[t]{0.59\textwidth}
     \setlength{\parskip}{0.8ex}
-    % \vspace{2ex}
 
-    % --------------------------- Education ---------------------------
-    \headright{Formação}
-    \cvline{Bacharelado em Ciência da Computação}{Universidade Federal de São João Del Rei (UFSJ)}{2022 -- 2026}
+    \headright{Education}
+    \cvline{Degree Name}{University Name}{2022 -- 2026}
     \is
-    \cvline{Licenciatura em História (Não Finalizado)}{Universidade Federal de Ouro Preto (UFOP)}{2016 -- 2018}
-    \is
-    \cvline{Ensino Médio}{Belo Horizonte, MG}{2012 -- 2015}
+    \cvline{Another Degree (Optional)}{Another Institution}{2016 -- 2018}
 
-    % --------------------------- Experience --------------------------
-    \headright{Experiência}
-    \cvline{Desenvolvedor e idealizador}{FromCaio.com}{out. 2024 -- Atual}
-    \smaller{Idealizei, projetei e desenvolvi a FromCaio, uma plataforma educacional para publicação de conteúdo técnico, priorizando performance e experiência do usuário. Utilizei \texttt{Go}, \texttt{React (Next.js)}, \texttt{PostgreSQL} e infraestrutura escalável em \texttt{Google Cloud}.}
+    \headright{Experience}
+    \cvline{Your Job Title}{Company Name, City, State}{Oct. 2024 -- Present}
+    \smaller{Describe your key responsibilities and accomplishments.}
+    \smaller{Used technologies like \texttt{Go}, \texttt{React}, and \texttt{PostgreSQL}.}
     \is
 
-    \cvline{Monitor de Programação Orientada a Objetos}{UFSJ, São João del-Rei -- MG}{ago. 2024 -- dez. 2024}
-    \smaller{Orientei estudantes na aplicação de conceitos como \texttt{encapsulamento}, \texttt{herança}, e \texttt{polimorfismo} em projetos com \texttt{Java} e \texttt{Python}. Colaborei na elaboração de \texttt{diagramas UML} e na aplicação de \texttt{design patterns}.}
-        \smaller{Orientei estudantes na aplicação de conceitos como \texttt{encapsulamento}, \texttt{herança}, e \texttt{polimorfismo} em projetos com \texttt{Java} e \texttt{Python}. Colaborei na elaboração de \texttt{diagramas UML} e na aplicação de \texttt{design patterns}.}
-    \is
-
-    \cvline{Co-fundador}{<Codefico/>, UFSJ, São João del-Rei -- MG}{dez. 2023 -- mar. 2024}
-    \smaller{Co-fundei um curso gratuito de capacitação de desenvolvedores. Atuei na produção de materiais didáticos, organização logística, e ministração de aulas sobre \texttt{estruturas de dados}, \texttt{desenvolvimento web full-stack}, e \texttt{metodologias ágeis}.}
+    \cvline{Another Job Title}{Previous Company, City, State}{Aug. 2023 -- Sep. 2024}
+    \smaller{Responsibility or achievement 1.}
+    \smaller{Responsibility or achievement 2.}
     \is
     
 \end{minipage}
